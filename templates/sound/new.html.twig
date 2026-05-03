@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Uploader un son — MySoundV2{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <h1 class="h3 mb-4">Uploader un son</h1>
+        {{ form_start(form, {attr: {enctype: 'multipart/form-data', class: 'card p-4 shadow-sm'}}) }}
+            <div class="mb-3">
+                {{ form_label(form.title, null, {label_attr: {class: 'form-label'}}) }}
+                {{ form_widget(form.title, {attr: {class: 'form-control'}}) }}
+                {{ form_errors(form.title) }}
+            </div>
+            <div class="mb-3">
+                {{ form_label(form.soundFile, null, {label_attr: {class: 'form-label'}}) }}
+                {{ form_widget(form.soundFile, {attr: {class: 'form-control'}}) }}
+                {{ form_errors(form.soundFile) }}
+                <div class="form-text">MP3 ou WAV, 500 Mo max.</div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">
+                <i class="bi bi-upload"></i> Uploader
+            </button>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}

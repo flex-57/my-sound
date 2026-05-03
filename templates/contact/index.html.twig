@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact — MySoundV2{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <h1 class="h3 mb-4">Nous contacter</h1>
+        {{ form_start(form, {attr: {class: 'card p-4 shadow-sm'}}) }}
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    {{ form_label(form.firstName, null, {label_attr: {class: 'form-label'}}) }}
+                    {{ form_widget(form.firstName, {attr: {class: 'form-control'}}) }}
+                    {{ form_errors(form.firstName) }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    {{ form_label(form.lastName, null, {label_attr: {class: 'form-label'}}) }}
+                    {{ form_widget(form.lastName, {attr: {class: 'form-control'}}) }}
+                    {{ form_errors(form.lastName) }}
+                </div>
+            </div>
+            <div class="mb-3">
+                {{ form_label(form.email, null, {label_attr: {class: 'form-label'}}) }}
+                {{ form_widget(form.email, {attr: {class: 'form-control'}}) }}
+                {{ form_errors(form.email) }}
+            </div>
+            <div class="mb-3">
+                {{ form_label(form.subject, null, {label_attr: {class: 'form-label'}}) }}
+                {{ form_widget(form.subject, {attr: {class: 'form-control'}}) }}
+                {{ form_errors(form.subject) }}
+            </div>
+            <div class="mb-3">
+                {{ form_label(form.content, null, {label_attr: {class: 'form-label'}}) }}
+                {{ form_widget(form.content, {attr: {class: 'form-control'}}) }}
+                {{ form_errors(form.content) }}
+            </div>
+            <button type="submit" class="btn btn-primary">Envoyer</button>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}

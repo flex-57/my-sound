@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ user.pseudo }} — MySoundV2{% endblock %}
+
+{% block body %}
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm text-center p-4">
+            {% if user.avatar %}
+                <img src="{{ asset('pictures/' ~ user.avatar) }}" class="rounded-circle mx-auto mb-3" width="100" height="100" alt="">
+            {% else %}
+                <div class="bg-secondary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width:100px;height:100px">
+                    <i class="bi bi-person fs-1 text-white"></i>
+                </div>
+            {% endif %}
+            <h4>{{ user.pseudo }}</h4>
+            <p class="text-muted small">{{ user.getFullName() }}</p>
+            {% if user.introduction %}
+                <p class="small">{{ user.introduction }}</p>
+            {% endif %}
+            <p class="badge bg-secondary">{{ user.sounds|length }} son(s)</p>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <h5 class="mb-3">Sons de {{ user.pseudo }}</h5>
+        {% if sounds is empty %}
+            <div class="alert alert-info">Cet utilisateur n'a pas encore uploadé de son.</div>
+        {% else %}
+            {% for sound in sounds %}
+                {% include 'partials/_player.html.twig' %}
+            {% endfor %}
+            {% include 'partials/pagination.html.twig' with {route: route, routeParams: routeParams, currentPage: currentPage, pages: pages} %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

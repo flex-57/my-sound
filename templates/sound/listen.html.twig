@@ -1,0 +1,109 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ sound.title }} — MySoundV2{% endblock %}
+
+{% block body %}
+<div class="row">
+    <div class="col-lg-8">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ path('sounds', {page: 1}) }}">Créations</a></li>
+                <li class="breadcrumb-item active">{{ sound.title }}</li>
+            </ol>
+        </nav>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h1 class="h4">{{ sound.title }}</h1>
+                <p class="text-muted mb-3">
+                    par <a href="{{ path('user_show', {slug: sound.author.slug, page: 1}) }}">{{ sound.author.pseudo }}</a>
+                    &bull; {{ sound.createdAt|date('d/m/Y') }}
+                    &bull; <i class="bi bi-play-circle"></i> <span id="play-count">{{ sound.played }}</span> écoutes
+                </p>
+
+                <audio id="main-player" class="w-100 mb-3" controls data-sound-id="{{ sound.id }}">
+                    <source src="{{ asset('sounds/' ~ sound.filename) }}" type="audio/{{ sound.extension }}">
+                </audio>
+
+                {% include 'partials/_social.html.twig' %}
+
+                {# Analyseur de spectre #}
+                <canvas id="spectrum-canvas" class="w-100 mt-3" height="80" style="background:#1a1a2e;border-radius:8px;"></canvas>
+            </div>
+        </div>
+
+        {# Commentaires #}
+        <div class="card shadow-sm">
+            <div class="card-header"><h5 class="mb-0">Commentaires</h5></div>
+            <div class="card-body">
+                <div id="comments-list">
+                    {% for comment in sound.comments %}
+                        <div class="d-flex gap-2 mb-3">
+                            <div class="flex-shrink-0">
+                                {% if comment.author.avatar %}
+                                    <img src="{{ asset('pictures/' ~ comment.author.avatar) }}" class="rounded-circle" width="36" height="36" alt="">
+                                {% else %}
+                                    <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center" style="width:36px;height:36px">
+                                        <i class="bi bi-person text-white"></i>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div>
+                                <strong>{{ comment.author.pseudo }}</strong>
+                                <small class="text-muted ms-1">{{ comment.createdAt|date('d/m/Y H:i') }}</small>
+                                <p class="mb-0">{{ comment.content }}</p>
+                            </div>
+                        </div>
+                    {% else %}
+                        <p class="text-muted" id="no-comment">Aucun commentaire pour l'instant.</p>
+                    {% endfor %}
+                </div>
+
+                {% if app.user and not sound.isCommentedByUser(app.user) %}
+                    <hr>
+                    <form id="comment-form" data-sound-id="{{ sound.id }}">
+                        <div class="mb-2">
+                            <textarea class="form-control" id="comment-content" rows="3" placeholder="Laisse un commentaire..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm">
+                            <i class="bi bi-chat"></i> Commenter
+                        </button>
+                    </form>
+                {% elseif not app.user %}
+                    <p class="text-muted mt-2"><a href="{{ path('account_login') }}">Connecte-toi</a> pour commenter.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4 mt-4 mt-lg-0">
+        <div class="card shadow-sm">
+            <div class="card-header"><h6 class="mb-0">L'auteur</h6></div>
+            <div class="card-body text-center">
+                {% if sound.author.avatar %}
+                    <img src="{{ asset('pictures/' ~ sound.author.avatar) }}" class="rounded-circle mb-2" width="80" height="80" alt="">
+                {% else %}
+                    <div class="bg-secondary rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center" style="width:80px;height:80px">
+                        <i class="bi bi-person fs-2 text-white"></i>
+                    </div>
+                {% endif %}
+                <h6>{{ sound.author.pseudo }}</h6>
+                {% if sound.author.introduction %}
+                    <p class="text-muted small">{{ sound.author.introduction }}</p>
+                {% endif %}
+                <a href="{{ path('user_show', {slug: sound.author.slug, page: 1}) }}" class="btn btn-sm btn-outline-primary">
+                    Voir le profil
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script src="{{ asset('js/player.js') }}"></script>
+<script src="{{ asset('js/votes.js') }}"></script>
+<script src="{{ asset('js/comments.js') }}"></script>
+<script src="{{ asset('js/played.js') }}"></script>
+<script src="{{ asset('js/graphique.js') }}"></script>
+{% endblock %}

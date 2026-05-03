@@ -1,0 +1,10 @@
+/* Avatars */
+.avatar-lg  { width: 100px; height: 100px; object-fit: cover; }
+.avatar-md  { width:  80px; height:  80px; object-fit: cover; }
+.avatar-sm  { width:  36px; height:  36px; object-fit: cover; }
+
+/* Carte son */
+.sound-card audio { display: block; }
+
+/* Spectre */
+#spectrum-canvas { display: block; width: 100%; }

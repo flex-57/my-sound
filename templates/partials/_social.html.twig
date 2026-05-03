@@ -1,0 +1,21 @@
+{% if app.user %}
+<div class="d-flex gap-3 align-items-center my-3" id="social-{{ sound.id }}">
+    <button class="btn btn-sm {{ sound.isLikedByUser(app.user) ? 'btn-success' : 'btn-outline-success' }} btn-like"
+            data-sound-id="{{ sound.id }}">
+        <i class="bi bi-hand-thumbs-up"></i>
+        <span class="like-count">{{ sound.likes|length }}</span>
+    </button>
+
+    <button class="btn btn-sm {{ sound.isDislikedByUser(app.user) ? 'btn-danger' : 'btn-outline-danger' }} btn-dislike"
+            data-sound-id="{{ sound.id }}">
+        <i class="bi bi-hand-thumbs-down"></i>
+        <span class="dislike-count">{{ sound.dislikes|length }}</span>
+    </button>
+
+    <button class="btn btn-sm {{ sound.isFavorisedByUser(app.user) ? 'btn-warning' : 'btn-outline-warning' }} btn-favori"
+            data-sound-id="{{ sound.id }}">
+        <i class="bi bi-star{{ sound.isFavorisedByUser(app.user) ? '-fill' : '' }}"></i>
+        Favori
+    </button>
+</div>
+{% endif %}

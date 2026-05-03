@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Toutes les créations — MySoundV2{% endblock %}
+
+{% block body %}
+<div class="row mb-4">
+    <div class="col">
+        <h1 class="h3">Toutes les créations</h1>
+    </div>
+    {% if app.user %}
+    <div class="col-auto">
+        <a href="{{ path('sound_create') }}" class="btn btn-primary">
+            <i class="bi bi-upload"></i> Uploader un son
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+{% if sounds is empty %}
+    <div class="alert alert-info">Aucun son pour le moment.</div>
+{% else %}
+    {% for sound in sounds %}
+        {% include 'partials/_player.html.twig' %}
+    {% endfor %}
+
+    {% include 'partials/pagination.html.twig' with {route: route, routeParams: {}, currentPage: currentPage, pages: pages} %}
+{% endif %}
+{% endblock %}

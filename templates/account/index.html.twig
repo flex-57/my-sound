@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon compte — MySoundV2{% endblock %}
+
+{% block body %}
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm text-center p-4">
+            {% if user.avatar %}
+                <img src="{{ asset('pictures/' ~ user.avatar) }}" class="rounded-circle mx-auto mb-3" width="100" height="100" alt="">
+            {% else %}
+                <div class="bg-secondary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width:100px;height:100px">
+                    <i class="bi bi-person fs-1 text-white"></i>
+                </div>
+            {% endif %}
+            <h4>{{ user.pseudo }}</h4>
+            <p class="text-muted small">{{ user.getFullName() }}</p>
+            {% if user.introduction %}
+                <p class="small">{{ user.introduction }}</p>
+            {% endif %}
+            <div class="d-grid gap-2 mt-2">
+                <a href="{{ path('account_profile') }}" class="btn btn-outline-primary btn-sm">Modifier le profil</a>
+                <a href="{{ path('account_password') }}" class="btn btn-outline-secondary btn-sm">Changer le mot de passe</a>
+                <a href="{{ path('sound_create') }}" class="btn btn-primary btn-sm">Uploader un son</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <h5 class="mb-3">Mes sons <span class="badge bg-secondary">{{ user.sounds|length }}</span></h5>
+        {% if user.sounds is empty %}
+            <div class="alert alert-info">Tu n'as pas encore uploadé de son.</div>
+        {% else %}
+            {% for sound in user.sounds %}
+                {% include 'partials/_player.html.twig' %}
+            {% endfor %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

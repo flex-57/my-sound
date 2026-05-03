@@ -18,3 +18,9 @@
 /public/assets/
 /assets/vendor/
 ###< symfony/asset-mapper ###
+
+# Fichiers uploadés par les utilisateurs
+/public/sounds/*
+/public/pictures/*
+!public/sounds/.gitkeep
+!public/pictures/.gitkeep

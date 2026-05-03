@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription — MySoundV2{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm p-4">
+            <h1 class="h4 text-center mb-4">Créer un compte</h1>
+            {{ form_start(form, {attr: {class: ''}}) }}
+                {% for field in ['pseudo', 'firstName', 'lastName', 'email'] %}
+                    <div class="mb-3">
+                        {{ form_label(form[field], null, {label_attr: {class: 'form-label'}}) }}
+                        {{ form_widget(form[field], {attr: {class: 'form-control'}}) }}
+                        {{ form_errors(form[field]) }}
+                    </div>
+                {% endfor %}
+                <div class="mb-3">
+                    {{ form_label(form.plainPassword.first, null, {label_attr: {class: 'form-label'}}) }}
+                    {{ form_widget(form.plainPassword.first, {attr: {class: 'form-control'}}) }}
+                    {{ form_errors(form.plainPassword.first) }}
+                </div>
+                <div class="mb-3">
+                    {{ form_label(form.plainPassword.second, null, {label_attr: {class: 'form-label'}}) }}
+                    {{ form_widget(form.plainPassword.second, {attr: {class: 'form-control'}}) }}
+                    {{ form_errors(form.plainPassword.second) }}
+                </div>
+                <button type="submit" class="btn btn-primary w-100">S'inscrire</button>
+            {{ form_end(form) }}
+            <hr>
+            <p class="text-center mb-0">Déjà inscrit ? <a href="{{ path('account_login') }}">Se connecter</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
