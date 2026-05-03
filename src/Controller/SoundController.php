@@ -10,6 +10,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
@@ -68,7 +69,7 @@ class SoundController extends AbstractController
     }
 
     #[Route('/creation/{slug}', name: 'sound')]
-    public function soundListen(Sound $sound): Response
+    public function soundListen(#[MapEntity(mapping: ['slug' => 'slug'])] Sound $sound): Response
     {
         return $this->render('sound/listen.html.twig', [
             'sound' => $sound,
@@ -77,7 +78,7 @@ class SoundController extends AbstractController
 
     #[Route('/sound/{slug}/delete', name: 'sound_delete', methods: ['POST'])]
     #[IsGranted('ROLE_USER')]
-    public function delete(Sound $sound, EntityManagerInterface $em): Response
+    public function delete(#[MapEntity(mapping: ['slug' => 'slug'])] Sound $sound, EntityManagerInterface $em): Response
     {
         if ($this->getUser() !== $sound->getAuthor()) {
             throw $this->createAccessDeniedException("Vous ne pouvez pas supprimer ce son.");

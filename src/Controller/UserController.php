@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Sound;
 use App\Entity\User;
 use App\Service\Pagination;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -12,7 +13,7 @@ use Symfony\Component\Routing\Attribute\Route;
 class UserController extends AbstractController
 {
     #[Route('/user/{slug}/{page}', name: 'user_show', requirements: ['page' => '\d+'])]
-    public function index(User $user, Pagination $pagination, int $page = 1): Response
+    public function index(#[MapEntity(mapping: ['slug' => 'slug'])] User $user, Pagination $pagination, int $page = 1): Response
     {
         if ($this->getUser() === $user) {
             return $this->redirectToRoute('account_index');
